@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.2",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "health-insights-hub",
+      "version": "0.1.0",
+      "title": "Health Insights Hub"
+    },
+    "tools": [
+      {
+        "name": "get_resumo_municipio",
+        "title": "Resumo do município",
+        "description": "Resumo do painel: município de referência, KPIs gerais de saúde e lista das fontes públicas oficiais usadas.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_tempos_espera",
+        "title": "Tempos de espera",
+        "description": "Retorna tempos de espera da Atenção Primária (APS), classificação de risco e atendimento médico em UPA/Hospital, tempo de resposta do SAMU e tempos de exames de imagem em Cajamar/SP.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "modulo": {
+              "default": "todos",
+              "description": "Qual bloco de tempos retornar.",
+              "type": "string",
+              "enum": [
+                "todos",
+                "aps",
+                "urgencia",
+                "risco",
+                "samu",
+                "exames"
+              ]
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_indicadores_gestao",
+        "title": "Indicadores de gestão",
+        "description": "Retorna indicadores de gestão do município: NIES/SES-SP (atenção primária), Fundo Nacional de Saúde (repasses x execução), IEGM/TCE-SP (dimensões e nota) e ODS 3 da ONU com justificativas das notas.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "modulo": {
+              "default": "todos",
+              "description": "Qual conjunto de indicadores retornar.",
+              "type": "string",
+              "enum": [
+                "todos",
+                "nies",
+                "fns",
+                "iegm",
+                "ods3"
+              ]
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_ranking_atestados",
+        "title": "Ranking de atestados",
+        "description": "Ranking dos médicos que mais emitem atestados na urgência e emergência, cruzado com a classificação de risco dos atendimentos.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "unidade": {
+              "description": "Filtrar por unidade (texto parcial, opcional).",
+              "type": "string"
+            },
+            "limite": {
+              "default": 20,
+              "description": "Máximo de médicos retornados.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
